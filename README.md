@@ -62,7 +62,7 @@ The component fills these defaults:
 | `allowedMimeTypes` | `config('blockberg.allowed_mime_types')` |
 
 Options are merged in this order, later wins: component defaults, then `config('blockberg.editor')`, then the
-`:options` prop. Every option is listed in the [editor README](https://github.com/ShareableStudio/blockberg/blob/v1.3.2/packages/editor/README.md).
+`:options` prop. Every option is listed in the [editor README](https://github.com/ShareableStudio/blockberg/blob/v1.3.3/packages/editor/README.md).
 
 ```blade
 <x-blockberg::editor
@@ -125,7 +125,7 @@ your site. Include it where you show content:
 For a right-to-left language include `frontend-rtl.css` instead. (The editor component picks `blockberg-rtl.css`
 by itself, see `rtl` below.)
 
-What it covers is described in [docs/frontend-css.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.2/docs/frontend-css.md).
+What it covers is described in [docs/frontend-css.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.3/docs/frontend-css.md).
 
 ## Media uploads
 
@@ -140,7 +140,7 @@ the editor at it and sends the CSRF header, so images dropped or picked in the e
 - Files are stored on the configured disk at `{directory}/{Y}/{m}/{hash}.{ext}` with public visibility. The hash is the
   first 32 characters of the content hash, so the same file uploaded twice in a month lands on the same path; the
   extension follows from the type. The disk must give public URLs
-- What is left to your app: [docs/upload-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.2/docs/upload-safety.md)
+- What is left to your app: [docs/upload-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.3/docs/upload-safety.md)
 
 Success answers `200` with JSON:
 
@@ -188,7 +188,7 @@ The value is the address of the library; add your prefix if you moved it.
 
 Blocks of your own, for the editor and the page. List their classes under `floes` in `config/blockberg.php`; the container
 makes them, so they can ask for your services. See
-[docs/floes.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.2/docs/floes.md).
+[docs/floes.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.3/docs/floes.md).
 
 ## Output safety
 
@@ -197,7 +197,7 @@ when only trusted people (your own admins) write content. If less trusted users 
 submit the form can store `<script>` or `onerror` attributes that every visitor then receives. In that case set
 `sanitizer` to a class implementing `SanitizerInterface`; it runs in both `{{ $post->content }}` and
 `@blockberg`. The `sanitizer` key throws `InvalidArgumentException` if the class does not implement the
-interface. See [docs/output-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.2/docs/output-safety.md).
+interface. See [docs/output-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.3/docs/output-safety.md).
 
 ## Example app
 
